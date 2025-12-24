@@ -14,7 +14,15 @@ function reloadMajors() {
 	if (majorsDiv.length === 0) {
 		return;
 	}
-	alert('majotsdiv found!')
+
+
+	$.ajax({
+		url: majorsUrl,
+		dataType: "json",
+		data: null,
+		type: "GET",
+		success: fillMajorsDiv
+	})
 }
 
 function reloadDepartments() {
@@ -22,5 +30,21 @@ function reloadDepartments() {
 	if (departmentsDiv.length === 0) {
 		return;
 	}
-	alert('departmentsDiv found!')
+
+	$.ajax({
+		url: departmentsUrl,
+		dataType: "json",
+		data: null,
+		type: "GET",
+		success: fillDepartmentsDiv
+	})
+}
+
+function fillDepartmentsDiv(data) {
+			alert('suck ass')
+}
+
+function fillMajorsDiv(data) {
+			alert('suck ass')
+
 }
