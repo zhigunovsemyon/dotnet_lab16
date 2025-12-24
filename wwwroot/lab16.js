@@ -164,17 +164,85 @@ function loadMajorInfo() {
 }
 
 $(document).on("click", "#CreateMajor", function () {
-	alert('suck ass createmajor');
+	const newData = {
+		name: $("#name").val(),
+		departmentid: $("#departmentid").val(),
+		picture: null
+	};
+	$.ajax({
+		url: majorsUrl,
+		dataType: 'json',
+		data: newData,
+		type: "POST",
+		success: function (data) {
+			window.location.href = "./majors/index.html"
+		}
+	})
 })
 
 $(document).on("click", "#ModifyMajor", function () {
-	alert('suck ass modmajor');
+	let url_string = window.location.href;
+	let url = new URL(url_string);
+	let id = url.searchParams.get("id");
+
+
+	if (id === null) {
+		return;
+	}
+	const newData = {
+		majorid: id,
+		name: $("#name").val(),
+		departmentid: $("#departmentid").val(),
+		picture: null
+	};
+	$.ajax({
+		url: majorsUrl + id + '/',
+		dataType: 'json',
+		data: newData,
+		type: "PUT",
+		success: function (data) {
+			window.location.href = "./majors/index.html"
+		}
+	})
 })
 
 $(document).on("click", "#ModifyDepartment", function () {
-	alert('suck ass moddepartment');
+	let url_string = window.location.href;
+	let url = new URL(url_string);
+	let id = url.searchParams.get("id");
+
+
+	if (id === null) {
+		return;
+	}
+	const newData = {
+		departmentid: id,
+		name: $("#name").val(),
+		facultyname: $("#facultyname").val()
+	}
+	$.ajax({
+		url: departmentsUrl + id + '/',
+		dataType: 'json',
+		data: newData,
+		type: "PUT",
+		success: function (data) {
+			window.location.href = "./departments/index.html"
+		}
+	})
 })
 
 $(document).on("click", "#CreateDepartment", function () {
-	alert('suck ass createdepartment');
+	const newData = {
+		name: $("#name").val(),
+		facultyname: $("#facultyname").val()
+	}
+	$.ajax({
+		url: departmentsUrl,
+		dataType: 'json',
+		data: newData,
+		type: "POST",
+		success: function (data) {
+			window.location.href = "./departments/index.html"
+		}
+	})
 })
