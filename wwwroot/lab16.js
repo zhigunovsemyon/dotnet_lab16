@@ -6,7 +6,8 @@ $(function () {
 	reloadDepartments();
 	reloadMajors();
 
-
+	loadDepartmentInfo();
+	loadMajorInfo();
 });
 
 function reloadMajors() {
@@ -77,3 +78,18 @@ function reloadDepartments() {
 	})
 }
 
+
+function loadDepartmentInfo() {
+	let departmentInfo = $("#DepartmentInfo");
+	if (departmentInfo.length === 0) {
+		return;
+	}
+	alert('suck ass');
+}
+function loadMajorInfo() {
+	let majorInfo = $("#MajorInfo");
+	if (majorInfo.length === 0) {
+		return;
+	}
+	alert('suck ass');
+}
