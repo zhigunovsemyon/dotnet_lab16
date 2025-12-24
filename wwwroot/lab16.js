@@ -68,7 +68,7 @@ function reloadDepartments() {
 					+ "</td><td>" + (item.facultyname ?? "")
 					+ "</td>";
 				html += "<td><a href='edit.html?id= " + item.departmentid + "'> Редактировать</a>&nbsp";
-				html += "<td><a href='#' class='delete_major' data-id='" + item.departmentid
+				html += "<td><a href='#' class='delete_department' data-id='" + item.departmentid
 					+ "'> Удалить</a></td></tr>";
 			}
 
@@ -78,6 +78,37 @@ function reloadDepartments() {
 	})
 }
 
+$(document).on("click", "a.delete_major", function () {
+	let id = $(this).attr("data-id");
+	if (id === null) {
+		return;
+	}
+	$.ajax({
+		url: majorsUrl + id + "/",
+		dataType: "json",
+		data: null,
+		type: "DELETE",
+		success: function (data) {
+			reloadMajors();
+		}
+	});
+})
+
+$(document).on("click", "a.delete_department", function () {
+	let id = $(this).attr("data-id");
+	if (id === null) {
+		return;
+	}
+	$.ajax({
+		url: departmentsUrl + id + "/",
+		dataType: "json",
+		data: null,
+		type: "DELETE",
+		success: function (data) {
+			reloadDepartments();
+		}
+	});
+})
 
 function loadDepartmentInfo() {
 	let departmentInfo = $("#DepartmentInfo");
