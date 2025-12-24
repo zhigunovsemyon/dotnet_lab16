@@ -84,12 +84,50 @@ function loadDepartmentInfo() {
 	if (departmentInfo.length === 0) {
 		return;
 	}
-	alert('suck ass');
+	let url_string = window.location.href;
+	let url = new URL(url_string);
+	let id = url.searchParams.get("id");
+
+	if (id === null) {
+		departmentInfo.after("<button type='button' id='CreateDeparment'>Создать</button>")
+	} else {
+		$.ajax({
+			url: departmentsUrl + id + "/",
+			dataType: "json",
+			data: null,
+			type: "GET",
+			success: function (data) {
+				$("#name").val(data.name);
+				$("#facultyname").val(data.facultyname);
+			}
+		})
+		departmentInfo.after("<button type='button' id='ModifyDeparment'>Сохранить</button>")
+	}
 }
 function loadMajorInfo() {
 	let majorInfo = $("#MajorInfo");
 	if (majorInfo.length === 0) {
 		return;
 	}
-	alert('suck ass');
+	let url_string = window.location.href;
+	let url = new URL(url_string);
+	let id = url.searchParams.get("id");
+
+
+	if (id === null) {
+		majorInfo.after("<button type='button' id='CreateMajor'>Создать</button>")
+	} else {
+		$.ajax({
+			url: majorsUrl + id + "/",
+			dataType: "json",
+			data: null,
+			type: "GET",
+			success: function (data) {
+				$("#name").val(data.name);
+				$("#departmentid").val(data.departmentid);
+				$("#picture").val();
+			}
+		})
+		majorInfo.after("<button type='button' id='ModifyMajor'>Сохранить</button>")
+	}
 }
