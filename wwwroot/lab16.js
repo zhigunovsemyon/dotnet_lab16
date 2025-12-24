@@ -21,7 +21,26 @@ function reloadMajors() {
 		dataType: "json",
 		data: null,
 		type: "GET",
-		success: fillMajorsDiv
+		success: function (data) {
+			let itemCount = data.length;
+			majorsDiv.html("");
+			let html = ("<table>");
+			html += "<th>Название специальности</th>";
+			html += "<th>Изображение</th>";
+			html += "<th>Кафедра</th>";
+			for (let i = 0; i < itemCount; ++i) {
+				let item = data[i];
+				html += "<tr><td>" + item.name
+					+ "</td><td>" + (item.picture ?? "")
+					+ "</td><td>" + item.departmentid
+					+ "</td>";
+				html += "<td><a href='edit.html?id= " + item.majorid + "'> Редактировать</a>&nbsp";
+				html += "<td><a href='#' class='delete_major' data-id='" + item.majorid
+					+ "'> Удалить</a></td></tr>";
+			}
+			html += "</table>";
+			majorsDiv.html(html);
+		}
 	})
 }
 
@@ -36,15 +55,25 @@ function reloadDepartments() {
 		dataType: "json",
 		data: null,
 		type: "GET",
-		success: fillDepartmentsDiv
+		success: function (data) {
+			let itemCount = data.length;
+			departmentsDiv.html("");
+			let html = ("<table>");
+			html += "<th>Название кафедры</th>";
+			html += "<th>Название факультета</th>";
+			for (let i = 0; i < itemCount; ++i) {
+				let item = data[i];
+				html += "<tr><td>" + item.name
+					+ "</td><td>" + (item.facultyname ?? "")
+					+ "</td>";
+				html += "<td><a href='edit.html?id= " + item.departmentid + "'> Редактировать</a>&nbsp";
+				html += "<td><a href='#' class='delete_major' data-id='" + item.departmentid
+					+ "'> Удалить</a></td></tr>";
+			}
+
+			html += "</table>";
+			departmentsDiv.html(html);
+		}
 	})
 }
 
-function fillDepartmentsDiv(data) {
-			alert('suck ass')
-}
-
-function fillMajorsDiv(data) {
-			alert('suck ass')
-
-}
