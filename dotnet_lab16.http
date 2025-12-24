@@ -1,0 +1,6 @@
+@dotnet_lab16_HostAddress = http://localhost:5276
+
+GET {{dotnet_lab16_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
