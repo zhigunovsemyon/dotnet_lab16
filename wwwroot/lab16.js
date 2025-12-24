@@ -120,7 +120,7 @@ function loadDepartmentInfo() {
 	let id = url.searchParams.get("id");
 
 	if (id === null) {
-		departmentInfo.after("<button type='button' id='CreateDeparment'>Создать</button>")
+		departmentInfo.after("<button type='button' id='CreateDepartment'>Создать</button>")
 	} else {
 		$.ajax({
 			url: departmentsUrl + id + "/",
@@ -132,7 +132,7 @@ function loadDepartmentInfo() {
 				$("#facultyname").val(data.facultyname);
 			}
 		})
-		departmentInfo.after("<button type='button' id='ModifyDeparment'>Сохранить</button>")
+		departmentInfo.after("<button type='button' id='ModifyDepartment'>Сохранить</button>")
 	}
 }
 function loadMajorInfo() {
@@ -162,3 +162,19 @@ function loadMajorInfo() {
 		majorInfo.after("<button type='button' id='ModifyMajor'>Сохранить</button>")
 	}
 }
+
+$(document).on("click", "#CreateMajor", function () {
+	alert('suck ass createmajor');
+})
+
+$(document).on("click", "#ModifyMajor", function () {
+	alert('suck ass modmajor');
+})
+
+$(document).on("click", "#ModifyDepartment", function () {
+	alert('suck ass moddepartment');
+})
+
+$(document).on("click", "#CreateDepartment", function () {
+	alert('suck ass createdepartment');
+})
