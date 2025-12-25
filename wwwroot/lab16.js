@@ -172,7 +172,8 @@ $(document).on("click", "#CreateMajor", function () {
 	$.ajax({
 		url: majorsUrl,
 		dataType: 'json',
-		data: newData,
+		data:JSON.stringify(newData),
+		contentType: "application/json",
 		type: "POST",
 		success: function (data) {
 			window.location.href = "../majors/index.html"
@@ -190,7 +191,7 @@ $(document).on("click", "#ModifyMajor", function () {
 		return;
 	}
 	const newData = {
-		majorid: id,
+		majorid: id.trim(),
 		name: $("#name").val(),
 		departmentid: $("#departmentid").val(),
 		picture: null
@@ -198,8 +199,9 @@ $(document).on("click", "#ModifyMajor", function () {
 	$.ajax({
 		url: majorsUrl + id + '/',
 		dataType: 'json',
-		data: newData,
 		type: "PUT",
+		data:JSON.stringify(newData),
+		contentType: "application/json",
 		success: function (data) {
 			window.location.href = "../majors/index.html"
 		}
@@ -216,14 +218,15 @@ $(document).on("click", "#ModifyDepartment", function () {
 		return;
 	}
 	const newData = {
-		departmentid: id,
+		departmentid: id.trim(),
 		name: $("#name").val(),
 		facultyname: $("#facultyname").val()
 	}
 	$.ajax({
 		url: departmentsUrl + id + '/',
 		dataType: 'json',
-		data: newData,
+		data:JSON.stringify(newData),
+		contentType: "application/json",
 		type: "PUT",
 		success: function (data) {
 			window.location.href = "../departments/index.html"
@@ -239,8 +242,8 @@ $(document).on("click", "#CreateDepartment", function () {
 	$.ajax({
 		url: departmentsUrl,
 		dataType: 'json',
-		data:JSON.stringify(newData),
 		type: "POST",
+		data:JSON.stringify(newData),
 		contentType: "application/json",
 		success: function (data) {
 			window.location.href = "../departments/index.html"
