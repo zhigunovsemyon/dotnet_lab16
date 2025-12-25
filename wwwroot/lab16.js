@@ -1,6 +1,6 @@
-﻿var apiBaseUrl = "http://localhost:5276/api/";
-var departmentsUrl = apiBaseUrl + "departments/";
-var majorsUrl = apiBaseUrl + "majors/";
+﻿const apiBaseUrl = "http://localhost:5276/api/";
+const departmentsUrl = apiBaseUrl + "departments/";
+const majorsUrl = apiBaseUrl + "majors/";
 
 $(function () {
 	reloadDepartments();
