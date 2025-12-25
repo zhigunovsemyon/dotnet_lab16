@@ -13,7 +13,4 @@ public class Major
 
 	/// <summary> Изображение </summary>
 	public byte[]? picture { get; set; } = null;
-
-	//todo:
-	public virtual Department Department { get; set; }
 }

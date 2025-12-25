@@ -18,9 +18,6 @@
             <th>
                 @Html.DisplayNameFor(model => model.picture)
             </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Department)
-            </th>
             <th></th>
         </tr>
     </thead>
@@ -32,9 +29,6 @@
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.picture)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Department.departmentid)
             </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.majorid">Edit</a> |
