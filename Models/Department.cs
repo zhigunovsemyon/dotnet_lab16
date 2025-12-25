@@ -1,9 +1,11 @@
-﻿namespace dotnet_lab16.Models;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace dotnet_lab16.Models;
 
 public class Department
 {
 	/// <summary> ИД в БД </summary>
-	public Int16 departmentid { get; set; } = -1;
+	public Int16? departmentid { get; set; }
 
 	/// <summary> Название кафедры </summary>
 	public string name { get; set; } = "";

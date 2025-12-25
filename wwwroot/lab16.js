@@ -120,7 +120,7 @@ function loadDepartmentInfo() {
 	let id = url.searchParams.get("id");
 
 	if (id === null) {
-		departmentInfo.after("<button type='button' id='CreateDepartment'>Создать</button>")
+		departmentInfo.after("<button type='button' id='CreateDepartment'>Создать кафедру</button>")
 	} else {
 		$.ajax({
 			url: departmentsUrl + id + "/",
@@ -146,7 +146,7 @@ function loadMajorInfo() {
 
 
 	if (id === null) {
-		majorInfo.after("<button type='button' id='CreateMajor'>Создать</button>")
+		majorInfo.after("<button type='button' id='CreateMajor'>Создать специальность</button>")
 	} else {
 		$.ajax({
 			url: majorsUrl + id + "/",
@@ -175,7 +175,7 @@ $(document).on("click", "#CreateMajor", function () {
 		data: newData,
 		type: "POST",
 		success: function (data) {
-			window.location.href = "./majors/index.html"
+			window.location.href = "../majors/index.html"
 		}
 	})
 })
@@ -201,7 +201,7 @@ $(document).on("click", "#ModifyMajor", function () {
 		data: newData,
 		type: "PUT",
 		success: function (data) {
-			window.location.href = "./majors/index.html"
+			window.location.href = "../majors/index.html"
 		}
 	})
 })
@@ -226,7 +226,7 @@ $(document).on("click", "#ModifyDepartment", function () {
 		data: newData,
 		type: "PUT",
 		success: function (data) {
-			window.location.href = "./departments/index.html"
+			window.location.href = "../departments/index.html"
 		}
 	})
 })
@@ -239,10 +239,11 @@ $(document).on("click", "#CreateDepartment", function () {
 	$.ajax({
 		url: departmentsUrl,
 		dataType: 'json',
-		data: newData,
+		data:JSON.stringify(newData),
 		type: "POST",
+		contentType: "application/json",
 		success: function (data) {
-			window.location.href = "./departments/index.html"
+			window.location.href = "../departments/index.html"
 		}
 	})
 })

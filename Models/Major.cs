@@ -6,7 +6,7 @@ public class Major
 	public string name { get; set; } = "";
 
 	/// <summary> ИД специальности </summary>
-	public Int16 majorid { get; set; } = -1;
+	public Int16? majorid { get; set; }
 
 	/// <summary> ИД привязанной кафедры</summary>
 	public Int16 departmentid { get; set; } = -1;
